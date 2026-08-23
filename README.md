@@ -28,3 +28,18 @@ Não precisa de servidor nem instalação — é só abrir os arquivos `.html` d
 ---
 
 *Projeto do Diário Técnico DevOS-Rodrigo — Bloco 0 (Web) / Ciclo 2 — Web e Backend. Continuação natural: [cotacao-cripto](https://github.com/TrueBrick/cotacao-cripto), o projeto que consome uma API pública.*
+
+## Decisões e aprendizados
+
+> Projeto de estudo do meu percurso de transição para engenharia de software. As decisões abaixo foram registradas no meu diário técnico nos dias em que o projeto foi construído.
+
+- **Flexbox é hierarquia: estiliza-se o container, não os filhos.** O `display: flex` vai no pai, que passa a organizar os filhos. Levei um tempo para parar de tentar alinhar elemento por elemento.
+- **`justify-content` e `align-items` não são intercambiáveis.** Um age no eixo principal (horizontal por padrão), outro no eixo cruzado. Trocar os dois é o erro que mais me custou tempo no CSS.
+- **`gap` no container em vez de `margin` em cada filho.** Uma declaração no pai resolve o espaçamento inteiro e não deixa margem sobrando na ponta.
+- **`<div>` para container de layout, e só para isso.** Não existe tag semântica para "caixa que agrupa por motivo visual" — nos outros casos usei `header`, `main`, `section`, `nav` e `footer`, que é o que descreve o conteúdo.
+- **`flex-wrap: wrap` como base da responsividade.** Quando não cabe, os cartões quebram para a linha de baixo sozinhos; a media query em `max-width: 600px` só ajusta o que o wrap não resolve.
+- **Validação nativa do HTML (`required`, `type="email"`) antes de JavaScript.** O formulário de contato não precisa de script para barrar campo vazio.
+
+### Escopo assumido
+
+É um site estático, sem back-end: o formulário de contato não envia nada. A intenção do projeto era treinar os fundamentos de estrutura, layout e DOM — conectar o formulário a uma API é o passo seguinte, não uma parte faltando por descuido.
