@@ -1,51 +1,615 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rodrigo Guimarães Oliveira | Back-end Python e IA aplicada</title>
+    <meta
+      name="description"
+      content="Portfólio de Rodrigo Guimarães Oliveira, estudante de Engenharia de Software na FIAP. Back-end Python, APIs, automação e integração de modelos de linguagem (LLMs)."
+    />
+    <meta name="author" content="Rodrigo Guimarães Oliveira" />
+    <meta name="theme-color" content="#11151c" />
+    <link rel="canonical" href="https://rgoliveira-dev.github.io/" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rodrigo — Perfil</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <!-- Compartilhamento (LinkedIn, WhatsApp, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Rodrigo Guimarães Oliveira" />
+    <meta property="og:title" content="Rodrigo Guimarães Oliveira | Back-end Python e IA aplicada" />
+    <meta
+      property="og:description"
+      content="Estudante de Engenharia de Software na FIAP. APIs em Python, automação e integração de LLMs. Projetos, trajetória e contato."
+    />
+    <meta property="og:url" content="https://rgoliveira-dev.github.io/" />
+    <meta property="og:image" content="https://rgoliveira-dev.github.io/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Foto de Rodrigo Guimarães Oliveira ao lado do texto Back-end Python e IA aplicada" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-<body>
-    <header>
-        <img src="https://placehold.co/150" alt="Foto de perfil do Rodrigo">
-        <h1>Rodrigo</h1>
-        <p>Desenvolvedor em formação | Engenharia de Software</p>
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="contato.html">Contato</a>
-            <a href="https://github.com/rgoliveira-dev" target="_blank">GitHub</a>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rodrigo Guimarães Oliveira",
+        "url": "https://rgoliveira-dev.github.io/",
+        "image": "https://rgoliveira-dev.github.io/assets/img/rodrigo-640.jpg",
+        "email": "mailto:rgoliveira.dev@gmail.com",
+        "description": "Estudante de Engenharia de Software na FIAP com foco em back-end Python, APIs, automação e IA aplicada.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Uberlândia", "addressRegion": "MG", "addressCountry": "BR" },
+        "sameAs": [
+          "https://github.com/rgoliveira-dev",
+          "https://www.linkedin.com/in/rodrigo-guimar%C3%A3es-oliveira-a923b8412/"
+        ],
+        "knowsAbout": ["Python", "FastAPI", "APIs REST", "SQLite", "Automação", "JavaScript"]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-sage px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Pular para o conteúdo</a
+    >
+
+    <!-- ===================== Cabeçalho ===================== -->
+    <header class="sticky top-0 z-40 border-b border-line/70 bg-ink/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3.5">
+        <a href="#inicio" class="flex items-center gap-2.5 font-mono text-sm text-ice hover:text-sage-hi">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="15" width="9" height="6" rx="1" fill="#1f4266" />
+            <rect x="12" y="15" width="10" height="6" rx="1" fill="#1f4266" />
+            <rect x="7" y="8" width="9" height="6" rx="1" fill="#2b5c8c" />
+            <rect x="13" y="1" width="9" height="6" rx="1" fill="#a3b18a" />
+          </svg>
+          rgoliveira-dev
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle btn btn-ghost min-h-10 px-3"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-nav-toggle
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <span data-nav-label>Menu</span>
+        </button>
+
+        <nav aria-label="Principal" class="w-full md:w-auto">
+          <ul
+            id="menu"
+            class="nav-list flex flex-wrap gap-x-6 gap-y-1 text-sm text-mute max-md:flex-col max-md:gap-0 max-md:border-t max-md:border-line max-md:pt-2"
+          >
+            <li><a class="block py-2 hover:text-ice md:py-1" href="#sobre">Sobre</a></li>
+            <li><a class="block py-2 hover:text-ice md:py-1" href="#projetos">Projetos</a></li>
+            <li><a class="block py-2 hover:text-ice md:py-1" href="#tecnologias">Tecnologias</a></li>
+            <li><a class="block py-2 hover:text-ice md:py-1" href="#trajetoria">Trajetória</a></li>
+            <li><a class="block py-2 hover:text-ice md:py-1" href="#contato">Contato</a></li>
+          </ul>
         </nav>
+      </div>
     </header>
 
-    <main>
-        <div class="galeria">
-        <section class="card">
-            <h2>Sobre mim</h2>
-            <p>Em transição de carreira para o desenvolvimento de software, com foco em automação e backend em Python.
-            </p>
-        </section>
+    <main id="conteudo">
+      <!-- ===================== Abertura ===================== -->
+      <section id="inicio" aria-labelledby="titulo-inicio" class="relative overflow-hidden">
+        <svg
+          class="pointer-events-none absolute right-0 bottom-0 hidden h-40 w-auto opacity-50 lg:block"
+          viewBox="0 0 260 200"
+          aria-hidden="true"
+        >
+          <g fill="#19212e" stroke="#2c374b">
+            <rect x="0" y="160" width="58" height="34" rx="3" />
+            <rect x="64" y="160" width="58" height="34" rx="3" />
+            <rect x="128" y="160" width="58" height="34" rx="3" />
+            <rect x="192" y="160" width="58" height="34" rx="3" />
+            <rect x="96" y="120" width="58" height="34" rx="3" />
+            <rect x="160" y="120" width="58" height="34" rx="3" />
+            <rect x="128" y="80" width="58" height="34" rx="3" />
+            <rect x="192" y="80" width="58" height="34" rx="3" />
+          </g>
+          <rect x="192" y="40" width="58" height="34" rx="3" fill="#a3b18a" opacity="0.55" />
+        </svg>
 
-        <section class="card">
-            <h2>Interesses</h2>
-            <ul>
-                <li>Engenharia de Software</li>
-                <li>Tecnologia e IA</li>
-                <li>Programação e automação</li>
-                <li>Investimentos</li>
-                <li>Jiu-jitsu e musculação</li>
-                <li>Carros, motos, relógios</li>
+        <div class="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-14 pb-20 md:grid-cols-[1fr_auto] md:gap-14 md:pt-24 md:pb-28">
+          <div class="order-2 md:order-1">
+            <p class="eyebrow">Engenharia de Software · FIAP</p>
+            <h1 id="titulo-inicio" class="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              Rodrigo Guimarães Oliveira
+            </h1>
+            <p class="mt-5 max-w-xl text-xl text-ice/90 sm:text-2xl">
+              Back-end Python e IA aplicada.
+            </p>
+            <p class="mt-4 max-w-xl leading-relaxed text-mute">
+              Construo APIs e automações em Python e estudo como integrar modelos de linguagem (LLMs) a produtos
+              com regras de negócio claras. Empresário em transição para tecnologia, em Uberlândia, MG.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+              <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+            </div>
+            <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Perfis">
+              <li>
+                <a class="link inline-flex items-center gap-2" href="https://github.com/rgoliveira-dev" rel="me">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" /></svg>
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a class="link inline-flex items-center gap-2" href="https://www.linkedin.com/in/rodrigo-guimar%C3%A3es-oliveira-a923b8412/" rel="me">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z" /></svg>
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a class="link inline-flex items-center gap-2" href="mailto:rgoliveira.dev@gmail.com">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                  rgoliveira.dev@gmail.com
+                </a>
+              </li>
             </ul>
-        </section>
+          </div>
+
+          <div class="order-1 md:order-2">
+            <div class="relative w-40 sm:w-48 md:w-64">
+              <div class="absolute -right-3 -bottom-3 h-full w-full rounded-2xl border border-deep bg-deep/30" aria-hidden="true"></div>
+              <picture>
+                <source type="image/webp" srcset="assets/img/rodrigo-320.webp 320w, assets/img/rodrigo-640.webp 640w" sizes="(min-width: 768px) 256px, 192px" />
+                <img
+                  src="assets/img/rodrigo-640.jpg"
+                  width="640"
+                  height="640"
+                  alt="Retrato de Rodrigo Guimarães Oliveira, de barba, camiseta clara e prédios ao fundo"
+                  class="relative aspect-square w-full rounded-2xl border border-line object-cover object-top"
+                  fetchpriority="high"
+                />
+              </picture>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- ===================== Sobre ===================== -->
+      <section id="sobre" aria-labelledby="titulo-sobre" class="border-t border-line/70 bg-panel/40">
+        <div class="mx-auto grid max-w-5xl gap-12 px-5 py-20 md:grid-cols-[1.3fr_1fr]" data-reveal>
+          <div>
+            <p class="eyebrow">Sobre mim</p>
+            <h2 id="titulo-sobre" class="mt-3 text-3xl font-semibold tracking-tight">Do negócio para o código</h2>
+            <div class="mt-6 space-y-4 leading-relaxed text-mute">
+              <p>
+                De 2018 a 2026 dirigi a Atos Jiu-Jitsu Uberlândia e respondi por operação, finanças, equipe e
+                atendimento. Foi ali que aprendi a enxergar onde uma rotina perde tempo e dinheiro, a decidir o que vem
+                primeiro e a responder pelo resultado.
+              </p>
+              <p>
+                Em agosto de 2026 comecei Engenharia de Software na FIAP. Desde então construo projetos em Python, como
+                APIs com FastAPI e SQLite, integrações com APIs públicas e automações para problemas que eu mesmo tinha.
+              </p>
+              <p>
+                Meu foco é back-end em Python, que é a base dos produtos que usam IA. A direção é trabalhar em sistemas que
+                integram LLMs a dados e regras de negócio de verdade, com atenção a soluções para pequenas empresas, dados
+                financeiros, estudo e serviços de utilidade pública.
+              </p>
+              <p class="text-sm">Fora do código, pratico jiu-jitsu há 29 anos e sou faixa-preta 3º grau.</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-line bg-panel p-6">
+            <h3 class="font-semibold">O que a experiência empresarial traz</h3>
+            <dl class="mt-5 space-y-5 text-sm">
+              <div>
+                <dt class="font-medium text-sage">Visão de produto</dt>
+                <dd class="mt-1 leading-relaxed text-mute">Começo pelo problema de quem vai usar e só depois escolho a tecnologia.</dd>
+              </div>
+              <div>
+                <dt class="font-medium text-sage">Priorização</dt>
+                <dd class="mt-1 leading-relaxed text-mute">Entrego primeiro o que resolve e registro o que ficou para depois.</dd>
+              </div>
+              <div>
+                <dt class="font-medium text-sage">Responsabilidade</dt>
+                <dd class="mt-1 leading-relaxed text-mute">Cada projeto publicado diz no README o que faz, o que não faz e o que ainda falta.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Projetos ===================== -->
+      <section id="projetos" aria-labelledby="titulo-projetos" class="border-t border-line/70">
+        <div class="mx-auto max-w-5xl px-5 py-20">
+          <div data-reveal>
+            <p class="eyebrow">Projetos selecionados</p>
+            <h2 id="titulo-projetos" class="mt-3 text-3xl font-semibold tracking-tight">O que já construí</h2>
+            <p class="mt-4 max-w-2xl leading-relaxed text-mute">
+              Quatro projetos com tipos diferentes: individual, em grupo, protótipo e MVP. As imagens são capturas reais
+              das aplicações rodando.
+            </p>
+          </div>
+
+          <div class="mt-12 space-y-10">
+            <!-- AquaAlert -->
+            <article aria-labelledby="p-aquaalert" class="grid gap-8 rounded-2xl border border-line bg-panel p-6 [&>*]:min-w-0 md:grid-cols-[minmax(0,1fr)_17rem] md:p-8" data-reveal>
+              <div>
+                <ul class="flex flex-wrap gap-2" aria-label="Tipo de projeto">
+                  <li class="tag tag-accent">Acadêmico em grupo</li>
+                  <li class="tag">Protótipo</li>
+                  <li class="tag">FIAP · Global Solution 2026</li>
+                </ul>
+                <h3 id="p-aquaalert" class="mt-4 text-2xl font-semibold">AquaAlert</h3>
+                <p class="mt-1 text-mute">Alerta de enchentes e deslizamentos que diz o que fazer e para onde ir.</p>
+
+                <dl class="mt-6 space-y-4 text-sm leading-relaxed">
+                  <div>
+                    <dt class="font-medium text-ice">Problema</dt>
+                    <dd class="text-mute">Os alertas atuais são genéricos: não indicam o abrigo, não confirmam se a pessoa está segura e não ajudam quem não consegue sair de casa sozinho.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Solução</dt>
+                    <dd class="text-mute">App do morador (alerta com instruções, caminho até o abrigo, pedido de ajuda e reporte de risco) e painel da Defesa Civil. O nível do bairro soma chuva prevista, risco do local e reportes confirmados; a rota evita as quadras do rio.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Tecnologias</dt>
+                    <dd class="text-mute">HTML, CSS e JavaScript puro, com teclado, alto contraste e leitura do alerta em voz alta.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Minha contribuição</dt>
+                    <dd class="text-mute">Líder técnico do grupo CoreForge, responsável pelo simulador do app e pela integração das páginas.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Equipe</dt>
+                    <dd class="text-mute">Daniel Amaral, Lorenzo Ribeiro Almeida, Rafaela Bello Amicucci, Rodrigo Guimarães Oliveira e Tommaso Valverde Carvalho. A página de reporte de risco nasceu de uma ideia da Rafaela.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Situação</dt>
+                    <dd class="text-mute">Protótipo entregue em novembro de 2026, com dados simulados e sem back-end.</dd>
+                  </div>
+                </dl>
+
+                <ul class="mt-6 flex flex-wrap gap-3" aria-label="Links do AquaAlert">
+                  <li><a class="btn btn-primary" href="https://rgoliveira-dev.github.io/aquaalert/">Abrir demonstração</a></li>
+                  <li><a class="btn btn-ghost" href="https://github.com/rgoliveira-dev/aquaalert">Repositório</a></li>
+                  <li><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=-1qhXfkg5fI">Vídeo pitch</a></li>
+                </ul>
+              </div>
+              <figure class="self-start">
+                <img
+                  src="assets/img/aquaalert-app.webp"
+                  width="520"
+                  height="1014"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Simulador do app AquaAlert em um celular mostrando o alerta de emergência no bairro Beira-Rio e atalhos para reportar risco, preparar a família e ver o caminho até o abrigo"
+                  class="mx-auto w-56 rounded-2xl border border-line md:w-full"
+                />
+                <figcaption class="mt-3 text-center text-xs text-mute">Simulador do app com alerta de temporal.</figcaption>
+              </figure>
+            </article>
+
+            <!-- API Relatório de Investimentos -->
+            <article aria-labelledby="p-api" class="grid gap-8 rounded-2xl border border-line bg-panel p-6 [&>*]:min-w-0 md:p-8" data-reveal>
+              <div class="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
+                <div>
+                  <ul class="flex flex-wrap gap-2" aria-label="Tipo de projeto">
+                    <li class="tag tag-accent">Projeto individual</li>
+                    <li class="tag">Estudo</li>
+                  </ul>
+                  <h3 id="p-api" class="mt-4 text-2xl font-semibold">API do Relatório de Investimentos</h3>
+                  <p class="mt-1 text-mute">API REST que cadastra investimentos e devolve o resultado da carteira já calculado.</p>
+
+                  <dl class="mt-6 space-y-4 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-medium text-ice">Problema</dt>
+                      <dd class="text-mute">Acompanhar uma carteira exige registrar cada aplicação e consolidar o resultado por tipo de ativo.</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-ice">Solução</dt>
+                      <dd class="text-mute">CRUD completo com validação e a rota <code class="font-mono text-sage">/relatorio</code>, que agrupa por tipo (<code class="font-mono">SUM</code>, <code class="font-mono">GROUP BY</code>) e calcula lucro e retorno. Carteira vazia devolve zeros em vez de erro 500.</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-ice">Tecnologias</dt>
+                      <dd class="text-mute">Python, FastAPI, Pydantic e SQLite.</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-ice">Minha contribuição</dt>
+                      <dd class="text-mute">Desenvolvimento completo e documentação de endpoints, arquitetura e decisões.</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-ice">Situação</dt>
+                      <dd class="text-mute">Roda localmente. Ainda sem testes automatizados e sem deploy.</dd>
+                    </div>
+                  </dl>
+
+                  <ul class="mt-6 flex flex-wrap gap-3" aria-label="Links da API">
+                    <li><a class="btn btn-ghost" href="https://github.com/rgoliveira-dev/api-relatorio-investimentos">Repositório</a></li>
+                  </ul>
+                </div>
+
+                <div class="space-y-5">
+                  <figure>
+                    <img
+                      src="assets/img/api-swagger.webp"
+                      width="1100"
+                      height="508"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Documentação Swagger gerada pelo FastAPI listando as rotas GET, POST, PUT e DELETE de investimentos e a rota GET /relatorio"
+                      class="w-full rounded-lg border border-line"
+                    />
+                    <figcaption class="mt-2 text-xs text-mute">Documentação gerada pelo FastAPI a partir do código.</figcaption>
+                  </figure>
+                  <figure>
+                    <pre class="overflow-x-auto rounded-lg border border-line bg-ink p-4 font-mono text-xs leading-relaxed text-mute" tabindex="0" aria-label="Exemplo de resposta JSON da rota relatorio"><code><span class="text-steel">GET /relatorio</span>
+{
+  "total_aquisicao": 12000.0,
+  "total_atual": 12880.0,
+  "lucro": 880.0,
+  "percentual_retorno": 7.33,
+  "por_tipo": [ <span class="text-mute/70">3 tipos: etf, fii, renda_fixa</span> ]
+}</code></pre>
+                    <figcaption class="mt-2 text-xs text-mute">Resposta real da API rodando com três investimentos de exemplo (detalhamento por tipo resumido).</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+
+            <!-- StudyRound -->
+            <article aria-labelledby="p-studyround" class="grid gap-8 rounded-2xl border border-line bg-panel p-6 [&>*]:min-w-0 md:p-8" data-reveal>
+              <div>
+                <ul class="flex flex-wrap gap-2" aria-label="Tipo de projeto">
+                  <li class="tag tag-accent">Projeto próprio</li>
+                  <li class="tag">MVP em desenvolvimento</li>
+                </ul>
+                <h3 id="p-studyround" class="mt-4 text-2xl font-semibold">StudyRound</h3>
+                <p class="mt-1 text-mute">App de estudos que transforma metas em blocos de foco, com progresso e tutor de IA.</p>
+              </div>
+              <figure>
+                <img
+                  src="assets/img/studyround-painel.webp"
+                  width="1200"
+                  height="625"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Tela inicial do StudyRound com nível e XP no topo, atalhos para tutor por voz e mentor por chat, dica do dia, cronômetro Pomodoro e lista de objetivos"
+                  class="w-full rounded-lg border border-line"
+                />
+                <figcaption class="mt-2 text-xs text-mute">Captura da versão compilada localmente. Os recursos de IA dependem de uma chave da API Gemini.</figcaption>
+              </figure>
+              <dl class="grid gap-x-10 gap-y-4 text-sm leading-relaxed md:grid-cols-2">
+                <div>
+                  <dt class="font-medium text-ice">Problema</dt>
+                  <dd class="text-mute">Quem estuda sozinho tem dificuldade de quebrar um conteúdo grande em metas diárias e manter constância.</dd>
+                </div>
+                <div>
+                  <dt class="font-medium text-ice">Solução</dt>
+                  <dd class="text-mute">Cada meta se liga a blocos Pomodoro; o progresso gera XP, sequência e medalhas; um tutor de IA responde por texto e voz.</dd>
+                </div>
+                <div>
+                  <dt class="font-medium text-ice">Tecnologias</dt>
+                  <dd class="text-mute">TypeScript, React, Vite, Tailwind CSS, Express e Gemini API.</dd>
+                </div>
+                <div>
+                  <dt class="font-medium text-ice">Minha contribuição</dt>
+                  <dd class="text-mute">Concepção do produto, regras de gamificação e documentação. A base da aplicação foi criada com apoio do Google AI Studio.</dd>
+                </div>
+                <div class="md:col-span-2">
+                  <dt class="font-medium text-ice">Situação</dt>
+                  <dd class="text-mute">MVP sem publicação. Os dados ficam só no navegador; sincronização, login e testes automatizados estão no roadmap e ainda não existem.</dd>
+                </div>
+              </dl>
+              <ul class="flex flex-wrap gap-3" aria-label="Links do StudyRound">
+                <li><a class="btn btn-ghost" href="https://github.com/rgoliveira-dev/StudyRound">Repositório</a></li>
+              </ul>
+            </article>
+
+            <!-- Coletor de PDFs -->
+            <article aria-labelledby="p-coletor" class="grid gap-8 rounded-2xl border border-line bg-panel p-6 [&>*]:min-w-0 md:grid-cols-2 md:p-8" data-reveal>
+              <div>
+                <ul class="flex flex-wrap gap-2" aria-label="Tipo de projeto">
+                  <li class="tag tag-accent">Ferramenta própria</li>
+                  <li class="tag">Automação</li>
+                </ul>
+                <h3 id="p-coletor" class="mt-4 text-2xl font-semibold">Coletor de PDFs para NotebookLM</h3>
+                <p class="mt-1 text-mute">Transforma páginas web em PDFs pesquisáveis para usar como fonte de estudo.</p>
+
+                <dl class="mt-6 space-y-4 text-sm leading-relaxed">
+                  <div>
+                    <dt class="font-medium text-ice">Problema</dt>
+                    <dd class="text-mute">O NotebookLM não importa páginas com verificação antibot ou conteúdo carregado por JavaScript.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Solução</dt>
+                    <dd class="text-mute">Script que abre o Chrome visível, pausa para a pessoa resolver verificações, extrai o texto real e gera um PDF por página, com relatório em JSON. Não contorna nenhuma proteção.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Tecnologias</dt>
+                    <dd class="text-mute">Node.js e Playwright.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Minha contribuição</dt>
+                    <dd class="text-mute">Projeto individual, da definição do escopo à documentação de instalação em macOS e Windows.</dd>
+                  </div>
+                  <div>
+                    <dt class="font-medium text-ice">Situação</dt>
+                    <dd class="text-mute">Ferramenta de linha de comando para uso pessoal. Não tem interface visual.</dd>
+                  </div>
+                </dl>
+
+                <ul class="mt-6 flex flex-wrap gap-3" aria-label="Links do Coletor de PDFs">
+                  <li><a class="btn btn-ghost" href="https://github.com/rgoliveira-dev/coletor-pdfs-notebooklm">Repositório</a></li>
+                </ul>
+              </div>
+
+              <figure class="self-center rounded-lg border border-line bg-ink p-5">
+                <figcaption class="eyebrow">Fluxo para cada URL</figcaption>
+                <ol class="mt-4 space-y-3 font-mono text-xs text-mute">
+                  <li class="flex gap-3"><span class="text-sage">01</span> Abre a página no Chrome visível</li>
+                  <li class="flex gap-3"><span class="text-sage">02</span> Verificação ou login? Pausa e espera a pessoa</li>
+                  <li class="flex gap-3"><span class="text-sage">03</span> Rola a página para carregar o conteúdo</li>
+                  <li class="flex gap-3"><span class="text-sage">04</span> Extrai o texto real (não é captura de tela)</li>
+                  <li class="flex gap-3"><span class="text-sage">05</span> Gera PDF A4 pesquisável com links</li>
+                  <li class="flex gap-3"><span class="text-sage">06</span> Registra o resultado no relatório JSON</li>
+                </ol>
+              </figure>
+            </article>
+          </div>
+
+          <div class="mt-12 rounded-xl border border-dashed border-line p-6" data-reveal>
+            <h3 class="font-semibold">Outros estudos</h3>
+            <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <li><a class="link" href="https://github.com/rgoliveira-dev/banco-investimentos-sqlite">banco-investimentos-sqlite</a> <span class="text-mute">· modelagem relacional e JOINs</span></li>
+              <li><a class="link" href="https://github.com/rgoliveira-dev/integrador-apis-cripto-cambio">integrador-apis-cripto-cambio</a> <span class="text-mute">· duas APIs públicas cruzadas</span></li>
+              <li><a class="link" href="https://github.com/rgoliveira-dev/gerenciador-tarefas-cli">gerenciador-tarefas-cli</a> <span class="text-mute">· Python no terminal</span></li>
+              <li><a class="link" href="estudos/">Primeira versão deste site</a> <span class="text-mute">· exercícios de HTML, CSS e DOM</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Tecnologias ===================== -->
+      <section id="tecnologias" aria-labelledby="titulo-tecnologias" class="border-t border-line/70 bg-panel/40">
+        <div class="mx-auto max-w-5xl px-5 py-20">
+          <div data-reveal>
+            <p class="eyebrow">Tecnologias e aprendizado</p>
+            <h2 id="titulo-tecnologias" class="mt-3 text-3xl font-semibold tracking-tight">Onde estou, sem exagero</h2>
+            <p class="mt-4 max-w-2xl leading-relaxed text-mute">
+              Separado entre o que já usei em projetos publicados, o que estou estudando e o que vem a seguir.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3" data-reveal>
+            <div class="rounded-xl border border-line bg-panel p-6">
+              <h3 class="font-semibold text-sage">Usei em projetos</h3>
+              <ul class="mt-4 space-y-2 text-sm text-mute">
+                <li><span class="text-ice">Python</span> · FastAPI, Pydantic</li>
+                <li><span class="text-ice">SQL</span> · SQLite, agregações e JOINs</li>
+                <li><span class="text-ice">APIs REST</span> · criar e consumir</li>
+                <li><span class="text-ice">JavaScript</span> · DOM e eventos</li>
+                <li><span class="text-ice">HTML e CSS</span> · semântica, Flexbox, Grid</li>
+                <li><span class="text-ice">Node.js</span> · Playwright</li>
+                <li><span class="text-ice">Git e GitHub</span></li>
+              </ul>
+            </div>
+            <div class="rounded-xl border border-line bg-panel p-6">
+              <h3 class="font-semibold text-steel">Estudando agora</h3>
+              <ul class="mt-4 space-y-2 text-sm text-mute">
+                <li>Back-end Python mais a fundo</li>
+                <li>Integração com APIs de LLM</li>
+                <li>Tailwind CSS (usado neste site)</li>
+                <li>Fundamentos da FIAP: lógica, dados e web</li>
+              </ul>
+            </div>
+            <div class="rounded-xl border border-line bg-panel p-6">
+              <h3 class="font-semibold text-mute">Próximos estudos</h3>
+              <ul class="mt-4 space-y-2 text-sm text-mute">
+                <li>Testes automatizados com pytest</li>
+                <li>PostgreSQL</li>
+                <li>Docker e deploy</li>
+                <li>Autenticação em APIs</li>
+                <li>RAG e avaliação de respostas de LLM</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Trajetória ===================== -->
+      <section id="trajetoria" aria-labelledby="titulo-trajetoria" class="border-t border-line/70">
+        <div class="mx-auto max-w-5xl px-5 py-20">
+          <div data-reveal>
+            <p class="eyebrow">Trajetória</p>
+            <h2 id="titulo-trajetoria" class="mt-3 text-3xl font-semibold tracking-tight">Como venho evoluindo</h2>
+          </div>
+
+          <ol class="mt-10 space-y-8 border-l border-line pl-6" data-reveal>
+            <li class="relative">
+              <span class="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full bg-deep ring-4 ring-ink" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-steel">jul 2026</p>
+              <h3 class="mt-1 font-semibold">Primeira automação própria</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mute">Coletor de PDFs para NotebookLM, em Node.js e Playwright.</p>
+            </li>
+            <li class="relative">
+              <span class="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full bg-deep ring-4 ring-ink" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-steel">ago 2026</p>
+              <h3 class="mt-1 font-semibold">Início na FIAP e primeiros projetos em Python</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mute">Fundamentos de web, banco SQLite, integração de APIs públicas e a API do Relatório de Investimentos com FastAPI.</p>
+            </li>
+            <li class="relative">
+              <span class="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full bg-deep ring-4 ring-ink" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-steel">out 2026</p>
+              <h3 class="mt-1 font-semibold">StudyRound</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mute">Primeiro produto próprio com IA integrada, ainda como MVP.</p>
+            </li>
+            <li class="relative">
+              <span class="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full bg-deep ring-4 ring-ink" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-steel">nov 2026</p>
+              <h3 class="mt-1 font-semibold">Liderança técnica em grupo</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mute">AquaAlert na Global Solution da FIAP, com uma equipe de cinco pessoas.</p>
+            </li>
+            <li class="relative">
+              <span class="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full bg-sage ring-4 ring-ink" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-sage">próximo passo</p>
+              <h3 class="mt-1 font-semibold">Back-end com testes e uma aplicação com LLM</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mute">Levar a API para PostgreSQL com testes e Docker, e construir em Python um serviço que usa um modelo de linguagem com respostas verificáveis.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== Contato ===================== -->
+      <section id="contato" aria-labelledby="titulo-contato" class="border-t border-line/70 bg-panel/40">
+        <div class="mx-auto max-w-5xl px-5 py-20" data-reveal>
+          <p class="eyebrow">Contato</p>
+          <h2 id="titulo-contato" class="mt-3 text-3xl font-semibold tracking-tight">Vamos conversar</h2>
+          <p class="mt-4 max-w-2xl leading-relaxed text-mute">
+            Estou aberto a oportunidades de entrada em back-end Python e em times que constroem produtos com IA. O caminho mais direto é o e-mail; respondo também pelo LinkedIn.
+          </p>
+
+          <div class="mt-8 rounded-2xl border border-line bg-panel p-6 md:p-8">
+            <p class="text-sm text-mute">E-mail</p>
+            <a href="mailto:rgoliveira.dev@gmail.com" class="mt-1 block font-mono text-lg break-all text-ice hover:text-sage-hi sm:text-2xl">rgoliveira.dev@gmail.com</a>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a class="btn btn-primary" href="mailto:rgoliveira.dev@gmail.com">Enviar e-mail</a>
+              <button type="button" class="btn btn-ghost" data-copy="rgoliveira.dev@gmail.com" hidden>Copiar e-mail</button>
+              <p class="text-sm text-sage" role="status" aria-live="polite" data-copy-status></p>
+            </div>
+            <ul class="mt-8 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-2">
+              <li>
+                <span class="block text-mute">LinkedIn</span>
+                <a class="link" href="https://www.linkedin.com/in/rodrigo-guimar%C3%A3es-oliveira-a923b8412/">rodrigo-guimarães-oliveira</a>
+              </li>
+              <li>
+                <span class="block text-mute">GitHub</span>
+                <a class="link" href="https://github.com/rgoliveira-dev">github.com/rgoliveira-dev</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer id="rodape">
-        <p>Feito por Rodrigo — 2026</p>
+    <footer class="border-t border-line/70">
+      <div class="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-mute sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 Rodrigo Guimarães Oliveira · Uberlândia, MG</p>
+        <p>
+          HTML, Tailwind CSS e JavaScript ·
+          <a class="link" href="https://github.com/rgoliveira-dev/rgoliveira-dev.github.io">código do site</a>
+        </p>
+      </div>
     </footer>
-    <script src="script.js"></script>
-</body>
 
+    <script src="assets/js/main.js" defer></script>
+  </body>
 </html>

@@ -1,0 +1,26 @@
+# Confere se o CSS publicado (assets/css/site.css) corresponde ao código atual.
+# Se alguém editar classes no HTML e esquecer de rodar "npm run build",
+# este teste falha e avisa antes de o site ficar com estilo faltando.
+name: CSS atualizado
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verificar se o site.css commitado esta atualizado
+        run: git diff --exit-code -- assets/css/site.css
