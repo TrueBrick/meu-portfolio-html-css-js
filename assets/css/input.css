@@ -1,0 +1,161 @@
+/*
+  Fonte do CSS do site. Este arquivo NAO e carregado pelo navegador:
+  o Tailwind le este arquivo, procura as classes usadas nos HTML/JS
+  e gera assets/css/site.css (o arquivo que o index.html carrega).
+
+  Gerar:   npm run build
+  Editar:  npm run dev   (recompila a cada alteracao)
+*/
+@import "tailwindcss";
+
+/* A pasta de exercicios antigos tem CSS proprio e nao usa Tailwind. */
+@source not "../../estudos";
+
+/* ---------- Fontes locais (sem depender de servico externo) ---------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+  ---------- Tokens de design ----------
+  Paleta "Grafite e salvia" (montada no Coolors):
+  https://coolors.co/11151c-19212e-1f4266-a3b18a-eef2f5
+  Cada token vira uma classe do Tailwind: bg-ink, text-ice, border-line...
+*/
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-ink: #11151c;      /* fundo da pagina */
+  --color-panel: #19212e;    /* superficie: cartoes e blocos */
+  --color-raised: #202a3a;   /* superficie destacada (hover de cartoes) */
+  --color-line: #2c374b;     /* divisorias decorativas */
+  --color-edge: #5b6b80;     /* borda de controles (contraste 3.3:1) */
+  --color-ice: #eef2f5;      /* texto principal (16:1 sobre ink) */
+  --color-mute: #a6afba;     /* texto secundario (8.2:1 sobre ink) */
+  --color-sage: #a3b18a;     /* destaque, links e botao principal (8:1) */
+  --color-sage-hi: #b9c5a3;  /* estado hover/foco do destaque */
+  --color-deep: #1f4266;     /* azul profundo: elementos graficos */
+  --color-steel: #8fa7c2;    /* azul claro para rotulos (7.4:1) */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* o cabecalho fixo nao cobre o titulo da secao */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-ink font-sans text-ice antialiased;
+  }
+  ::selection {
+    @apply bg-sage text-ink;
+  }
+  /* Foco sempre visivel para quem navega pelo teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-sage-hi);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Rotulo pequeno acima dos titulos de secao */
+  .eyebrow {
+    @apply font-mono text-xs font-medium tracking-[0.14em] text-steel uppercase;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+  /* Use sempre junto com .btn: class="btn btn-primary" */
+  .btn-primary {
+    @apply bg-sage text-ink hover:bg-sage-hi;
+  }
+  .btn-ghost {
+    @apply border border-edge text-ice hover:border-sage hover:text-sage-hi;
+  }
+
+  .link {
+    @apply text-sage underline decoration-sage/40 underline-offset-4 transition-colors hover:text-sage-hi hover:decoration-sage-hi;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded border border-line px-2 py-0.5 font-mono text-[0.72rem] text-mute;
+  }
+  .tag-accent {
+    @apply border-sage/50 text-sage;
+  }
+}
+
+/*
+  ---------- Menu no celular ----------
+  Sem JavaScript: botao escondido e links visiveis.
+  Com JavaScript (<html class="js">): links recolhidos ate abrir o menu.
+*/
+.nav-toggle {
+  display: none;
+}
+@media (max-width: 47.99rem) {
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+  .js .nav-list:not([data-open]) {
+    display: none;
+  }
+}
+
+/*
+  ---------- Animacao de entrada ----------
+  So acontece quando o JavaScript marca o <html> com a classe "js".
+  Sem JavaScript (ou com falha no script) tudo aparece normalmente.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

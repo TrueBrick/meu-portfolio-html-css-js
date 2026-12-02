@@ -12,7 +12,7 @@ h1 {
 }
 
 h2 {
-    color: #16a085;
+    color: #117864; /* era #16a085, escurecido para contraste AA */
 }
 
 .card {
@@ -71,4 +71,11 @@ nav a {
     body {
         padding: 10px;
     }
+}
+/* Aviso adicionado ao arquivar o exercício */
+.aviso {
+    background-color: #fff8e1;
+    border: 1px solid #e6c34a;
+    padding: 12px;
+    border-radius: 8px;
 }
