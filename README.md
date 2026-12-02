@@ -27,7 +27,7 @@ Não precisa de servidor nem instalação — é só abrir os arquivos `.html` d
 
 ---
 
-*Projeto do Diário Técnico DevOS-Rodrigo — Bloco 0 (Web) / Ciclo 2 — Web e Backend. Continuação natural: [cotacao-cripto](https://github.com/TrueBrick/cotacao-cripto), o projeto que consome uma API pública.*
+*Projeto do Diário Técnico DevOS-Rodrigo — Bloco 0 (Web) / Ciclo 2 — Web e Backend. Continuação natural: [cotacao-cripto](https://github.com/rgoliveira-dev/cotacao-cripto), o projeto que consome uma API pública.*
 
 ## Decisões e aprendizados
 
