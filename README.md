@@ -113,13 +113,14 @@ Pontos que vale testar com as próprias mãos:
 
 ## Validação
 
-Feita em 2 de dezembro de 2026, com o site servido localmente:
+Feita em 2 de dezembro de 2026:
 
 - **Responsividade:** 390 px (celular), 820 px (tablet) e 1440 px (desktop), sem rolagem horizontal.
 - **Interações:** menu abre, fecha com Esc e devolve o foco ao botão; copiar e-mail mostra "E-mail copiado." e, simulando falha, mostra a mensagem de erro.
 - **Sem JavaScript:** conteúdo completo e menu visível.
 - **axe-core 4 (WCAG 2.1 AA + boas práticas):** 0 violações na página principal e na página de exercícios.
 - **Lighthouse (local):** 100 em desempenho, acessibilidade, boas práticas e SEO, no celular e no desktop.
+- **PageSpeed Insights no site publicado:** 100 nas quatro categorias no celular (FCP 0,9 s, LCP 0,9 s, CLS 0) e no desktop. A primeira medição deu 91 no celular por causa da mudança de layout do menu; a correção está em *Decisões e aprendizados*.
 - **Console:** sem erros.
 
 ## Decisões e aprendizados
