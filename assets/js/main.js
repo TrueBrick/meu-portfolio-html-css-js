@@ -1,8 +1,9 @@
 // Interações do site. Tudo aqui é melhoria: sem JavaScript o conteúdo
 // continua completo, o menu aparece aberto e o e-mail segue clicável.
 
-// Marca que o script carregou: só então o CSS recolhe o menu no celular
-// e prepara as animações de entrada.
+// Avisa o script do <head> que este arquivo carregou. Sem este aviso,
+// a classe "js" é retirada e o menu e as seções aparecem sem depender do script.
+window.siteReady = true;
 document.documentElement.classList.add("js");
 
 // ---------------------------------------------------------------

@@ -36,6 +36,18 @@
     <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
 
+    <!--
+      Marca que o JavaScript está ativo antes da página aparecer, para o menu
+      do celular já começar recolhido (sem a página "pular" depois).
+      Se o main.js não carregar, a marca é retirada e tudo fica visível.
+    -->
+    <script>
+      document.documentElement.classList.add("js");
+      window.addEventListener("load", function () {
+        if (!window.siteReady) document.documentElement.classList.remove("js");
+      });
+    </script>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

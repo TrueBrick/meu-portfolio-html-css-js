@@ -126,12 +126,11 @@ Feita em 2 de dezembro de 2026, com o site servido localmente:
 
 - **Tailwind compilado, não o CDN.** O CDN do Tailwind serve para testar e manda para o navegador um script que gera o CSS em tempo real. O build local gera só as classes usadas, e o `site.css` final ficou com cerca de 23 KB.
 - **Classes escritas por inteiro.** O Tailwind lê os arquivos como texto e só gera o que encontra. Uma classe montada no JavaScript, como `"text-" + cor`, nunca seria gerada. Por isso o script só liga e desliga atributos (`data-open`, `hidden`) e quem decide a aparência é o CSS.
-- **Melhoria progressiva.** A classe `js` só entra no `<html>` quando o `main.js` carrega. Se o script falhar, nada fica escondido.
+- **Melhoria progressiva sem a página pular.** Na primeira versão, a classe `js` era colocada pelo `main.js`, que carrega com `defer`. No celular o menu aparecia aberto e depois recolhia, e o PageSpeed acusou mudança de layout (CLS 0,19). Agora um script curto no `<head>` coloca a classe antes da primeira pintura e a retira se o `main.js` não carregar, então nada fica escondido se o script falhar.
 - **Grid precisa de `min-w-0`.** O bloco de código JSON estourava a largura no celular, porque um item de grid não encolhe abaixo do conteúdo. A correção foi `[&>*]:min-w-0` nos containers dos projetos.
 - **Caminhos relativos.** Todos os arquivos são chamados como `assets/...`, sem barra no começo, para funcionar tanto em `rgoliveira-dev.github.io/` quanto num subdiretório.
 
 ## Pendências
 
-- Rodar o Lighthouse de novo no endereço publicado (os números acima são do servidor local).
 - Trocar a captura do StudyRound quando ele tiver uma versão publicada.
 - Versão em inglês do site, quando houver demanda.
